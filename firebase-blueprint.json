@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Wallpaper": {
+      "title": "Wallpaper",
+      "description": "A generated wallpaper image",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userAvatar": { "type": "string" },
+        "prompt": { "type": "string" },
+        "style": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "likesCount": { "type": "integer" }
+      },
+      "required": ["userId", "userName", "prompt", "style", "imageUrl", "createdAt", "likesCount"]
+    },
+    "Like": {
+      "title": "Like",
+      "description": "Record of a user liking a wallpaper",
+      "type": "object",
+      "properties": {
+        "wallpaperId": { "type": "string" },
+        "userId": { "type": "string" }
+      },
+      "required": ["wallpaperId", "userId"]
+    }
+  },
+  "firestore": {
+    "wallpapers/{wallpaperId}": {
+      "schema": { "$ref": "#/entities/Wallpaper" },
+      "description": "Stores generated wallpapers"
+    },
+    "likes/{likeId}": {
+      "schema": { "$ref": "#/entities/Like" },
+      "description": "Stores user likes to prevent duplicate liking"
+    }
+  }
+}
